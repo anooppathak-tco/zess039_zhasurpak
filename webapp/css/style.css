@@ -1,0 +1,10 @@
+/* Enter your custom styles here */
+.color-text {
+	color: red!important;
+}
+
+
+.mainRowClass.sapMObjStatusInformation .sapMObjStatusText,
+.sapMObjStatusInformation .sapMObjStatusIcon {
+    color: #000000 !important;
+}

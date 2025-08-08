@@ -1,0 +1,57 @@
+<mvc:View controllerName="com.tco.zess039zhasurpak.controller.Approve"
+xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox id="vb1" class="sapUiSmallMargin">
+            
+                <f:SimpleForm id="SimpleFormDisplay354" editable="false" layout="ResponsiveGridLayout" title="Child" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label id="lblName" text="{i18n>Name}" />
+                        <Text id="nameText" text="{formMdl>/EmployeeName}({formMdl>/Pernr})"  />  
+                        <Label id="childNameId" text="{i18n>Child}" />                        
+                        <Text id="nameChild" text="{formMdl>/ApplName}({formMdl>/ApplId})" />         
+                        
+                        <Label id="eduIDLbl" text="{i18n>Type}" />                                             
+                        <Text id="txtType" text="{formMdl>/TypeName}" />
+
+                        <Label id="lblUniversity" text="{i18n>University} " />                                  
+                        <Text id="txtUni" text="{formMdl>/InstiName} {formMdl>/City} {formMdl>/LocationName}" />                               
+                
+
+                        <Label id="lblSpeciality" text="{i18n>Speciality}" />                             
+                        <Text id="txtSpclty" text="{formMdl>/SpecialityName}" />
+
+                        <Label id="lblQualification" text="{i18n>Qualification}" />                       
+                        <Text id="txtQuali" text="{formMdl>/QualificationName}" />
+
+                        <Label id="lblDP1" text="{i18n>StartDate}" />                    
+                        <Text id="txtDP1" text="{formMdl>/EduBegda}" />  
+                        <Label id="lblDP2" text="{i18n>EndDate}"  />                   
+                        <Text id="txtDP2" text="{formMdl>/EduEndda}" />
+                        <Text id="txtDur" text=""/>
+                    </f:content>
+                </f:SimpleForm>
+                <f:SimpleForm id="documentForm" editable="true" 
+                layout="ResponsiveGridLayout" title="Upload Documents" 
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3" 
+                labelSpanS="12" adjustLabelSpan="false" 
+                emptySpanXL="0" emptySpanL="0" emptySpanM="4" emptySpanS="0" 
+                columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" />
+            </VBox>    
+        </content>
+
+        <footer>
+            <OverflowToolbar id="_IDGenOverflowToolbar1">
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                <Button id="idRejectBtn" visible="false" type="Reject" width="10rem" text="{i18n>SendBack}" press="onSubmitPress" />
+           
+                <Button id="idSubmitBtn" type="Accept" width="10rem" text="{i18n>Submit}" press="onSubmitPress" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

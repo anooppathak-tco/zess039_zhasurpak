@@ -1,0 +1,148 @@
+<mvc:View controllerName="com.tco.zess039zhasurpak.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:fc="sap.f"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox id="vb1" class="sapUiSmallMargin">
+            
+					<fc:Card id="_IDGenCard1" width="100%">
+						<fc:content>
+							<FormattedText id="_IDGenFormattedText1" class="sapUiSmallMargin" htmlText="{i18n>note1}"/>
+						</fc:content>
+					</fc:Card>
+                <f:SimpleForm id="SimpleFormDisplay354" editable="false" layout="ResponsiveGridLayout" title="{i18n>listOfDocs}" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                    <f:content>
+                        <Label id="lblName" text="{i18n>Name}" />
+                        <Input id="nameText" value="{employeeMdl>/Ename}" editable="false" />                        
+                        <Input id="txtPernr" value="{employeeMdl>/Pernr}" editable="false"/>
+                        <Label id="childNameId"  text="{i18n>Child}" />
+                        <Select  id="childListId" items="{employeeMdl>/DependentsSet/results}" forceSelection="false" change="onChildChanged">
+                            <core:Item id="key1" key="{employeeMdl>Iin}" text="{employeeMdl>Ename}" />
+                        </Select>
+                        
+                        <Label id="eduIDLbl" text="{i18n>Type}" />
+                        <Select id="eduTypeID" forceSelection="false" change="onCountryChange">
+                            <core:Item id="domid" key="10" text="{i18n>Domestic}" />
+                            <core:Item id="intid" key="20" text="{i18n>International}" />
+                        </Select>
+
+                        <Label id="lblUniversity" text="{i18n>University}" />
+                        <Input
+                            enabled="{configMdl>/enabled}"
+                            id="idInpUni"
+                            value="{formMdl>/InstiName}"
+                            placeholder="University"
+                            change="onInstiChanged"
+                            showSuggestion="true"
+                            showValueHelp="false"
+                            suggestionItems="{instiMdl>/}"
+                            suggestionItemSelected="onInstiSuggestSel">
+                        <suggestionItems>
+                                <core:ListItem id="idItemUni" text="{instiMdl>Name}" additionalText="{instiMdl>CountryCode}-{instiMdl>CountryName}" key="{instiMdl>Id}" />
+                            </suggestionItems>
+                        </Input>
+                        <Input
+                            enabled="{configMdl>/enabled}"
+                            id="idInpUniCntry"
+                            value="{formMdl>/LocationName}"
+                            placeholder="Country"
+                            change="onCountryChanged"
+                            showSuggestion="true"
+                            showValueHelp="false"
+                            suggestionItems="{/SearchCountrySet}">
+                            <suggestionItems>
+                                <core:Item id="idItemCntry" text="{Name}" key="{Id}" />
+                            </suggestionItems>
+                        </Input>
+                        <Input
+                            enabled="{configMdl>/enabled}"
+                            id="idInpUniCity"
+                            placeholder="City"
+                            value="{formMdl>/City}">
+                        </Input>
+
+                        <Label id="lblSpeciality" text="{i18n>Speciality}" />
+                        <Input
+                            enabled="{configMdl>/enabled}"
+                            id="idInpSpclty"
+                            value="{formMdl>/SpecialityName}"
+                            placeholder="{i18n>EnterSpeciality}"
+                            showSuggestion="true"
+                            showValueHelp="false"
+                            change="onSpecialityChanged"
+                            suggestionItems="{/SearchSpecialitySet}">
+                            <suggestionItems>
+                                <core:Item id="idItemSpclty" text="{Name}" key="{Id}" />
+                            </suggestionItems>
+                        </Input>
+
+                        <Label id="lblQualification" text="{i18n>Qualification}" />
+                        <Input
+                            enabled="{configMdl>/enabled}"
+                            id="idInpQualfication"
+                            value="{formMdl>/QualificationName}"
+                            placeholder="{i18n>EnterQualification}"
+                            change="onQualificationChanged"
+                            showSuggestion="true"
+                            showValueHelp="false"
+                            suggestionItems="{/SearchQualificationSet}">
+                            <suggestionItems>
+                                <core:Item id="idItemQualfication" text="{Name}" key="{Id}"  />
+                            </suggestionItems>
+                        </Input>
+                        <Label id="lblApplType" text="{i18n>ApplType}" />
+                        <Select id="applTypeSel" items="{/SearchApplTypeSet}" 
+                        enabled="false" change="onSelApplicantChange" forceSelection="true" >
+                            <core:Item id="stuId" key="{Id}" text="{Name}" />
+                        </Select>
+
+                        <Label id="lblDP" text="{i18n>StartDate}" />
+                        <DatePicker 
+                            id="inpStartDate"
+                            value="{formMdl>/EduBegda}"
+                            displayFormat="yyyy-MM-dd"
+                            valueFormat="yyyy-MM-dd"
+                            change="handleStartDateChange"/>
+                        <Label id="lblDP2" text="{i18n>EndDate}" />
+                        <DatePicker
+                            id="inpEndDate"
+                            value="{formMdl>/EduEndda}"
+                            displayFormat="yyyy-MM-dd"
+                            valueFormat="yyyy-MM-dd"
+                            change="handleEndDateChange" />   
+                        <Input id="txtDur" placeholder="{i18n>Duration}" editable="false"/>
+                    </f:content>
+                </f:SimpleForm>
+                <f:SimpleForm id="documentForm" editable="true" 
+                layout="ResponsiveGridLayout" title="{i18n>uploadDocs}" 
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3" 
+                labelSpanS="12" adjustLabelSpan="false" 
+                emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" 
+                columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" />
+            </VBox>
+            <fc:Card id="_IDGenCard2" width="100%">
+						<fc:content>
+							<FormattedText id="_IDGenFormattedText2" class="sapUiSmallMargin" htmlText="{i18n>note2}"/>
+						</fc:content>
+					</fc:Card>
+            
+            <fc:Card id="_IDGenCard3" width="100%">
+						<fc:content>
+							<FormattedText id="_IDGenFormattedText3" class="sapUiSmallMargin" htmlText="{i18n>note3}"/>
+						</fc:content>
+					</fc:Card>        
+        </content>
+
+        <footer>
+            <OverflowToolbar id="_IDGenOverflowToolbar1">
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                <Button id="_IDGenButton2" type="Accept" width="10rem" text="{i18n>Submit}" press="onSubmitPress" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
